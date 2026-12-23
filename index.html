@@ -1409,7 +1409,16 @@ body[data-theme="champagne"] .divider,body[data-theme="champagne"] hr{border-col
 /* Hide the visible name totals under Actress and My Love */
 .home-name-count{display:none!important}
 
-</style></head>
+</style>
+<meta name="theme-color" content="#090d18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
 <body><main class="app">
 <header class="royal-header">
   <button class="btn menu-trigger" id="menuOpen" type="button" aria-label="Open options menu" onclick="document.body.classList.add('drawer-open')">☰</button>
@@ -2483,4 +2492,15 @@ openDB().then(async(database)=>{db=database;storageMode='indexeddb';await migrat
   else{storageFailure=err;$('storageText').textContent='Database unavailable · data protected';$('drawerStorage').textContent='Database unavailable · data protected';toast('Database could not open. Your saved data was NOT deleted. Close other app tabs and reopen; do not clear browser data.');}
 });
 })();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      console.warn('PWA offline support could not be registered:', err);
+    });
+  });
+}
+</script>
+
+</body></html>
